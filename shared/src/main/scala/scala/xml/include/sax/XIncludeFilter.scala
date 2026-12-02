@@ -91,7 +91,7 @@ class XIncludeFilter extends XMLFilterImpl {
   // do I need to check this in startDocument() and push something
   // there????
   override def setDocumentLocator(locator: Locator): Unit = {
-    locators push locator
+    locators.push(locator)
     val base = locator.getSystemId()
     try {
       bases.push(new URL(base))
@@ -135,7 +135,7 @@ class XIncludeFilter extends XMLFilterImpl {
               + currentBase, e)
         }
       }
-      bases push currentBase
+      bases.push(currentBase)
 
       if (uri.equals(XINCLUDE_NAMESPACE) && localName.equals("include")) {
         // include external document
@@ -145,13 +145,13 @@ class XIncludeFilter extends XMLFilterImpl {
           throw new SAXException("Missing href attribute")
         }
 
-        var parse = atts getValue "parse"
+        var parse = atts.getValue("parse")
         if (parse == null) parse = "xml"
 
-        if (parse equals "text") {
-          val encoding = atts getValue "encoding"
+        if (parse.equals("text")) {
+          val encoding = atts.getValue("encoding")
           includeTextDocument(href, encoding)
-        } else if (parse equals "xml") {
+        } else if (parse.equals("xml")) {
           includeXMLDocument(href)
         } // Need to check this also in DOM and JDOM????
         else {
@@ -328,7 +328,7 @@ class XIncludeFilter extends XMLFilterImpl {
       catch {
         case e: MalformedURLException =>
           val ex = new UnavailableResourceException("Unresolvable URL " + url + getLocation())
-          ex setRootCause e
+          ex.setRootCause(e)
           throw new SAXException("Unresolvable URL " + url + getLocation(), ex)
       }
 
@@ -341,23 +341,23 @@ class XIncludeFilter extends XMLFilterImpl {
             catch { case _: SAXException => return System.err.println("Could not find an XML parser") }
         }
 
-      parser setContentHandler this
+      parser.setContentHandler(this)
       val resolver = this.getEntityResolver()
       if (resolver != null)
-        parser setEntityResolver resolver
+        parser.setEntityResolver(resolver)
 
       // save old level and base
       val previousLevel = level
       this.level = 0
-      if (bases contains source)
+      if (bases.contains(source))
         throw new SAXException(
           "Circular XInclude Reference",
           new CircularIncludeException("Circular XInclude Reference to " + source + getLocation())
         )
 
-      bases push source
+      bases.push(source)
       atRoot = true
-      parser parse source.toExternalForm()
+      parser.parse(source.toExternalForm())
 
       // restore old level and base
       this.level = previousLevel

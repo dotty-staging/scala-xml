@@ -101,7 +101,7 @@ abstract class NodeSeq extends AbstractSeq[Node] with immutable.Seq[Node] with S
       val attr =
         if (that.length == 1) fail
         else if (that(1) == '{') {
-          val i = that indexOf '}'
+          val i = that.indexOf('}')
           if (i == -1) fail
           val (uri, key) = (that.substring(2, i), that.substring(i + 1, that.length()))
           if (uri == "" || key == "") fail
@@ -115,7 +115,7 @@ abstract class NodeSeq extends AbstractSeq[Node] with immutable.Seq[Node] with S
     }
 
     def makeSeq(cond: (Node) => Boolean) =
-      NodeSeq fromSeq (this flatMap (_.child) filter cond)
+      NodeSeq.fromSeq(this.flatMap(_.child) filter cond)
 
     that match {
       case ""                                        => fail
@@ -145,11 +145,11 @@ abstract class NodeSeq extends AbstractSeq[Node] with immutable.Seq[Node] with S
    */
   def \\(that: String): NodeSeq = {
     def fail = throw new IllegalArgumentException(that)
-    def filt(cond: (Node) => Boolean) = this flatMap (_.descendant_or_self) filter cond
+    def filt(cond: (Node) => Boolean) = this.flatMap(_.descendant_or_self) filter cond
     that match {
       case ""                  => fail
       case "_"                 => filt(!_.isAtom)
-      case _ if that(0) == '@' => filt(!_.isAtom) flatMap (_ \ that)
+      case _ if that(0) == '@' => filt(!_.isAtom).flatMap(_ \ that)
       case _                   => filt(x => !x.isAtom && x.label == that)
     }
   }

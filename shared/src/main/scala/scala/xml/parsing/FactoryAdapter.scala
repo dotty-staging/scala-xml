@@ -164,7 +164,7 @@ abstract class FactoryAdapter extends DefaultHandler2 with factory.XMLLoader[Nod
   override def endCDATA(): Unit = captureText()
 
   private def splitName(s: String): (String, String) = {
-    val idx = s indexOf ':'
+    val idx = s.indexOf(':')
     if (idx < 0) (null, s)
     else (s take idx, s drop (idx + 1))
   }
@@ -199,8 +199,8 @@ abstract class FactoryAdapter extends DefaultHandler2 with factory.XMLLoader[Nod
         else scopeStack.head
 
       for (i <- (0 until attributes.getLength).reverse) {
-        val qname = attributes getQName i
-        val value = attributes getValue i
+        val qname = attributes.getQName(i)
+        val value = attributes.getValue(i)
         val (pre, key) = splitName(qname)
         def nullIfEmpty(s: String): String = if (s == "") null else s
 

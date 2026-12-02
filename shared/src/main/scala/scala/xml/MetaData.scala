@@ -30,7 +30,7 @@ object MetaData {
   @tailrec
   def concatenate(attribs: MetaData, new_tail: MetaData): MetaData =
     if (attribs eq Null) new_tail
-    else concatenate(attribs.next, attribs copy new_tail)
+    else concatenate(attribs.next, attribs.copy(new_tail))
 
   /**
    * returns normalized MetaData, with all duplicates removed and namespace prefixes resolved to
@@ -47,7 +47,7 @@ object MetaData {
         if (set(key)) {
           iterate(md.next, normalized_attribs, set)
         } else {
-          md copy iterate(md.next, normalized_attribs, set + key)
+          md.copy(iterate(md.next, normalized_attribs, set + key))
         }
       }
     }
@@ -154,8 +154,8 @@ abstract class MetaData
 
   /** filters this sequence of meta data */
   override def filter(f: MetaData => Boolean): MetaData =
-    if (f(this)) copy(next filter f)
-    else next filter f
+    if (f(this)) copy(next.filter(f))
+    else next.filter(f)
 
   def reverse: MetaData =
     foldLeft(Null: MetaData) { (x, xs) =>
@@ -219,7 +219,7 @@ abstract class MetaData
   def buildString(sb: StringBuilder): StringBuilder = {
     sb append ' '
     toString1(sb)
-    next buildString sb
+    next.buildString(sb)
   }
 
   /**

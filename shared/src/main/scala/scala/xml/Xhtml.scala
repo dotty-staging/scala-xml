@@ -61,9 +61,9 @@ object Xhtml {
           (minimizableElements contains x.label)
 
       x match {
-        case c: Comment                      => if (!stripComments) c buildString sb
+        case c: Comment                      => if (!stripComments) c.buildString(sb)
         case er: EntityRef if decodeEntities => decode(er)
-        case x: SpecialNode                  => x buildString sb
+        case x: SpecialNode                  => x.buildString(sb)
         case g: Group =>
           g.nodes foreach { toXhtml(_, x.scope, sb, stripComments, decodeEntities, preserveWhitespace, minimizeTags) }
 

@@ -19,7 +19,7 @@ class AttributeTest {
     val z = new UnprefixedAttribute("foo", null:NodeSeq, x)
     assertEquals(None, z.get("foo"))
 
-    var appended = x append x append x append x
+    var appended = x.append(x).append(x).append(x)
     var len = 0; while (appended ne Null) {
       appended = appended.next
       len = len + 1

@@ -203,7 +203,7 @@ class XMLTestJVM {
       // println("x = " + x)
       // println("y = " + y)
       // println("x equals y: " + (x equals y) + ", y equals x: " + (y equals x))
-      assertTrue((x equals y) && (y equals x))
+      assertTrue(x.equals(y) && (y.equals(x)))
       // println()
     }
   }
@@ -424,13 +424,13 @@ class XMLTestJVM {
 
     assertEquals(""" foo="1"""", foo toString)
     assertEquals(null, scala.xml.TopScope.getURI(foo.pre))
-    assertEquals(""" bar="2"""", bar remove "foo" toString)
-    assertEquals(""" foo="1"""", bar remove "bar" toString)
-    assertEquals(""" bar="2"""", bar remove (null, scala.xml.TopScope, "foo") toString)
-    assertEquals(""" foo="1"""", bar remove (null, scala.xml.TopScope, "bar") toString)
+    assertEquals(""" bar="2"""", bar.remove("foo") toString)
+    assertEquals(""" foo="1"""", bar.remove("bar") toString)
+    assertEquals(""" bar="2"""", bar.remove(null, scala.xml.TopScope, "foo") toString)
+    assertEquals(""" foo="1"""", bar.remove(null, scala.xml.TopScope, "bar") toString)
     assertEquals(""" bar="2" foo="1"""", bar toString)
-    assertEquals(""" bar="2" foo="1"""", bar remove (null, ns, "foo") toString)
-    assertEquals(""" bar="2" foo="1"""", bar remove (null, ns, "bar") toString)
+    assertEquals(""" bar="2" foo="1"""", bar.remove(null, ns, "foo") toString)
+    assertEquals(""" bar="2" foo="1"""", bar.remove(null, ns, "bar") toString)
   }
 
   @UnitTest

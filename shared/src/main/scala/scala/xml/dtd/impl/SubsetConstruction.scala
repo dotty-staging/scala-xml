@@ -41,7 +41,7 @@ private[dtd] class SubsetConstruction[T <: AnyRef](val nfa: NondetWordAutom[T]) 
     rest = q0 :: sink :: rest
 
     def addFinal(q: immutable.BitSet): Unit = {
-      if (nfa containsFinal q)
+      if (nfa.containsFinal(q))
         finals(q) = selectTag(q, nfa.finals)
     }
     def add(Q: immutable.BitSet): Unit = {
@@ -73,7 +73,7 @@ private[dtd] class SubsetConstruction[T <: AnyRef](val nfa: NondetWordAutom[T]) 
       }
 
       // collect default transitions
-      val Pdef = nfa nextDefault P
+      val Pdef = nfa.nextDefault(P)
       deftrans(P) = Pdef
       add(Pdef)
     }

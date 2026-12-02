@@ -109,7 +109,7 @@ trait Equality extends scala.Equals {
   private def doComparison(other: Any, blithe: Boolean) = {
     val strictlyEqual = other match {
       case x: AnyRef if this eq x => true
-      case x: Equality            => (x canEqual this) && (this strict_== x)
+      case x: Equality            => x.canEqual(this) && (this strict_== x)
       case _                      => false
     }
 

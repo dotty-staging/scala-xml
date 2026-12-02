@@ -80,7 +80,7 @@ object Utility extends AnyRef with parsing.TokenTests {
     val key = md.key
     val smaller = sort(md.filter { m => m.key < key })
     val greater = sort(md.filter { m => m.key > key })
-    smaller.foldRight (md copy greater) ((x, xs) => x copy xs)
+    smaller.foldRight (md.copy(greater)) ((x, xs) => x.copy(xs))
   }
 
   /**
@@ -213,8 +213,8 @@ object Utility extends AnyRef with parsing.TokenTests {
     minimizeTags: MinimizeMode.Value = MinimizeMode.Default): StringBuilder =
     {
       x match {
-        case c: Comment                   => if (!stripComments) c buildString sb; sb
-        case s: SpecialNode               => s buildString sb
+        case c: Comment                   => if (!stripComments) c.buildString(sb); sb
+        case s: SpecialNode               => s.buildString(sb)
         case g: Group                     =>
           for (c <- g.nodes) serialize(c, g.scope, sb, stripComments, decodeEntities, preserveWhitespace, minimizeTags); sb
         case el: Elem =>
@@ -265,7 +265,7 @@ object Utility extends AnyRef with parsing.TokenTests {
   /**
    * Returns prefix of qualified name if any.
    */
-  final def prefix(name: String): Option[String] = (name indexOf ':') match {
+  final def prefix(name: String): Option[String] = name.indexOf(':') match {
     case -1 => None
     case i  => Some(name.substring(0, i))
   }

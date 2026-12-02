@@ -59,7 +59,7 @@ class PrettyPrinter(width: Int, step: Int, minimizeEmpty: Boolean) {
     val tmp = width - cur
     if (s.length <= tmp)
       return List(Box(ind, s))
-    var i = s indexOf ' '
+    var i = s.indexOf(' ')
     if (i > tmp || i == -1) throw new BrokenException() // cannot break
 
     var last: List[Int] = Nil
@@ -105,8 +105,8 @@ class PrettyPrinter(width: Int, step: Int, minimizeEmpty: Boolean) {
   protected def leafTag(n: Node) = {
     def mkLeaf(sb: StringBuilder): Unit = {
       sb append '<'
-      n nameToString sb
-      n.attributes buildString sb
+      n.nameToString(sb)
+      n.attributes.buildString(sb)
       sb append "/>"
     }
     sbToString(mkLeaf)
@@ -116,9 +116,9 @@ class PrettyPrinter(width: Int, step: Int, minimizeEmpty: Boolean) {
     var i = 0
     def mkStart(sb: StringBuilder): Unit = {
       sb append '<'
-      n nameToString sb
+      n.nameToString(sb)
       i = sb.length + 1
-      n.attributes buildString sb
+      n.attributes.buildString(sb)
       n.scope.buildString(sb, pscope)
       sb append '>'
     }
@@ -128,7 +128,7 @@ class PrettyPrinter(width: Int, step: Int, minimizeEmpty: Boolean) {
   protected def endTag(n: Node) = {
     def mkEnd(sb: StringBuilder): Unit = {
       sb append "</"
-      n nameToString sb
+      n.nameToString(sb)
       sb append '>'
     }
     sbToString(mkEnd)
