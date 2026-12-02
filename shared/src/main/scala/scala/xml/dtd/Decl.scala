@@ -64,7 +64,7 @@ case class AttrDecl(name: String, tpe: String, default: DefaultDecl) {
 
   def buildString(sb: StringBuilder): StringBuilder = {
     sb append "  " append name append ' ' append tpe append ' '
-    default buildString sb
+    default.buildString(sb)
   }
 
 }
@@ -76,7 +76,7 @@ sealed abstract class EntityDecl extends MarkupDecl
 case class ParsedEntityDecl(name: String, entdef: EntityDef) extends EntityDecl {
   override def buildString(sb: StringBuilder): StringBuilder = {
     sb append "<!ENTITY " append name append ' '
-    entdef buildString sb append '>'
+    entdef.buildString(sb) append '>'
   }
 }
 
@@ -84,7 +84,7 @@ case class ParsedEntityDecl(name: String, entdef: EntityDef) extends EntityDecl 
 case class ParameterEntityDecl(name: String, entdef: EntityDef) extends EntityDecl {
   override def buildString(sb: StringBuilder): StringBuilder = {
     sb append "<!ENTITY % " append name append ' '
-    entdef buildString sb append '>'
+    entdef.buildString(sb) append '>'
   }
 }
 
@@ -92,14 +92,14 @@ case class ParameterEntityDecl(name: String, entdef: EntityDef) extends EntityDe
 case class UnparsedEntityDecl(name: String, extID: ExternalID, notation: String) extends EntityDecl {
   override def buildString(sb: StringBuilder): StringBuilder = {
     sb append "<!ENTITY " append name append ' '
-    extID buildString sb append " NDATA " append notation append '>'
+    extID.buildString(sb) append " NDATA " append notation append '>'
   }
 }
 /** a notation declaration */
 case class NotationDecl(name: String, extID: ExternalID) extends MarkupDecl {
   override def buildString(sb: StringBuilder): StringBuilder = {
     sb append "<!NOTATION " append name append ' '
-    extID buildString sb
+    extID.buildString(sb)
   }
 }
 
@@ -110,7 +110,7 @@ sealed abstract class EntityDef {
 case class IntDef(value: String) extends EntityDef {
   private def validateValue(): Unit = {
     var tmp = value
-    var ix = tmp indexOf '%'
+    var ix = tmp.indexOf('%')
     while (ix != -1) {
       val iz = tmp.indexOf(';', ix)
       if (iz == -1 && iz == ix + 1)
@@ -122,7 +122,7 @@ case class IntDef(value: String) extends EntityDef {
           throw new IllegalArgumentException("internal entity def: \"" + n + "\" must be an XML Name")
 
         tmp = tmp.substring(iz + 1, tmp.length)
-        ix = tmp indexOf '%'
+        ix = tmp.indexOf('%')
       }
     }
   }
@@ -135,7 +135,7 @@ case class IntDef(value: String) extends EntityDef {
 
 case class ExtDef(extID: ExternalID) extends EntityDef {
   override def buildString(sb: StringBuilder): StringBuilder =
-    extID buildString sb
+    extID.buildString(sb)
 }
 
 /** a parsed entity reference */

@@ -55,7 +55,7 @@ object EncodingHeuristics {
 
     // This may fail if there are a lot of space characters before the end
     // of the encoding declaration
-    in mark bytesToRead
+    in.mark(bytesToRead)
     val bytes = (in.read, in.read, in.read, in.read)
 
     // first look for byte order mark

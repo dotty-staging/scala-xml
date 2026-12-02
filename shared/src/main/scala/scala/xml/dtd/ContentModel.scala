@@ -70,7 +70,7 @@ object ContentModel extends WordExp {
     case ANY                    => sb append "ANY"
     case EMPTY                  => sb append "EMPTY"
     case PCDATA                 => sb append "(#PCDATA)"
-    case ELEMENTS(_) | MIXED(_) => c buildString sb
+    case ELEMENTS(_) | MIXED(_) => c.buildString(sb)
   }
 
   def buildString(r: RegExp, sb: StringBuilder): StringBuilder =

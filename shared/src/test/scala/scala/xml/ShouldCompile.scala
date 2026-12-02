@@ -27,7 +27,7 @@ class t2281B {
     var prevspace = false
     val ctext = text.replaceAll("\n+", "\n")
     ctext foreach { c =>
-      outstr append c
+      outstr.append(c)
       if (c == '.' || c == '!' || c == '?' || c == '\n' || c == ':' || c == ';' || (prevspace && c == '-')) {
         outarr += outstr.toString
         outstr = new StringBuffer

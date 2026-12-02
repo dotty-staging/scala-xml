@@ -30,7 +30,7 @@ case class NamespaceBinding(prefix: String, uri: String, parent: NamespaceBindin
     throw new IllegalArgumentException("zero length prefix not allowed")
 
   def getURI(_prefix: String): String =
-    if (prefix == _prefix) uri else parent getURI _prefix
+    if (prefix == _prefix) uri else parent.getURI(_prefix)
 
   /**
    * Returns some prefix that is mapped to the URI.
@@ -40,7 +40,7 @@ case class NamespaceBinding(prefix: String, uri: String, parent: NamespaceBindin
    * if no prefix is mapped to the URI.
    */
   def getPrefix(_uri: String): String =
-    if (_uri == uri) prefix else parent getPrefix _uri
+    if (_uri == uri) prefix else parent.getPrefix(_uri)
 
   override def toString(): String = sbToString(buildString(_, TopScope))
 

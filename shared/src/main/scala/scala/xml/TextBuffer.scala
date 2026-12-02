@@ -17,7 +17,7 @@ import scala.collection.Seq
 import Utility.isSpace
 
 object TextBuffer {
-  def fromString(str: String): TextBuffer = new TextBuffer() append str
+  def fromString(str: String): TextBuffer = (new TextBuffer()).append(str)
 }
 
 /**

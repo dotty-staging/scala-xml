@@ -65,10 +65,10 @@ abstract trait Attribute extends MetaData {
 
   def remove(key: String) =
     if (!isPrefixed && this.key == key) next
-    else copy(next remove key)
+    else copy(next.remove(key))
 
   def remove(namespace: String, scope: NamespaceBinding, key: String) =
-    if (this.key == key && (scope getURI pre) == namespace) next
+    if (this.key == key && (scope.getURI(pre)) == namespace) next
     else copy(next.remove(namespace, scope, key))
 
   def isPrefixed: Boolean = pre != null
@@ -76,8 +76,8 @@ abstract trait Attribute extends MetaData {
   def getNamespace(owner: Node): String
 
   def wellformed(scope: NamespaceBinding): Boolean = {
-    val arg = if (isPrefixed) scope getURI pre else null
-    (next(arg, scope, key) == null) && (next wellformed scope)
+    val arg = if (isPrefixed) scope.getURI(pre) else null
+    (next(arg, scope, key) == null) && (next.wellformed(scope))
   }
 
   /** Returns an iterator on attributes */

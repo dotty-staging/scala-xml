@@ -215,7 +215,7 @@ class XMLTest {
     assertTrue((ax \ "@foo") xml_== "bar") // uses NodeSeq.view!
     assertTrue((ax \ "@foo") xml_== xml.Text("bar")) // dto.
     assertTrue((bx \ "@foo") xml_== "bar&x") // dto.
-    assertTrue((bx \ "@foo") xml_sameElements List(xml.Text("bar&x")))
+    assertTrue((bx \ "@foo").xml_sameElements(List(xml.Text("bar&x"))))
     assertTrue("<hello foo=\"bar&amp;x\"></hello>" == bx.toString)
   }
 
@@ -430,13 +430,13 @@ Ours is the portal of hope, come as you are."
 
     assertEquals(""" foo="1"""", foo toString)
     assertEquals(null, scala.xml.TopScope.getURI(foo.pre))
-    assertEquals(""" bar="2"""", bar remove "foo" toString)
-    assertEquals(""" foo="1"""", bar remove "bar" toString)
-    assertEquals(""" bar="2"""", bar remove (null, scala.xml.TopScope, "foo") toString)
-    assertEquals(""" foo="1"""", bar remove (null, scala.xml.TopScope, "bar") toString)
+    assertEquals(""" bar="2"""", bar.remove("foo") toString)
+    assertEquals(""" foo="1"""", bar.remove("bar") toString)
+    assertEquals(""" bar="2"""", bar.remove(null, scala.xml.TopScope, "foo") toString)
+    assertEquals(""" foo="1"""", bar.remove(null, scala.xml.TopScope, "bar") toString)
     assertEquals(""" bar="2" foo="1"""", bar toString)
-    assertEquals(""" bar="2" foo="1"""", bar remove (null, ns, "foo") toString)
-    assertEquals(""" bar="2" foo="1"""", bar remove (null, ns, "bar") toString)
+    assertEquals(""" bar="2" foo="1"""", bar.remove(null, ns, "foo") toString)
+    assertEquals(""" bar="2" foo="1"""", bar.remove(null, ns, "bar") toString)
   }
 
   @UnitTest
